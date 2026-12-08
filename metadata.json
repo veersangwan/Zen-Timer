@@ -1,0 +1,6 @@
+{
+  "name": "Zen Timer",
+  "description": "A minimalist fullscreen timer with clean digital display that hides all controls when running.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
