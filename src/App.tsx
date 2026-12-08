@@ -399,14 +399,14 @@ export default function App() {
               </div>
             )}
 
-            {/* Controls overlay when paused or when mouse is moved */}
+            {/* Controls overlay when paused, finished or when mouse is moved */}
             <div className={`mt-12 flex items-center gap-4 transition-all duration-300 ${
-              showControls ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+              showControls || timerState === 'finished' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
             }`}>
               {timerState === 'running' ? (
                 <button
                   onClick={pauseTimer}
-                  className="px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-medium flex items-center gap-2 shadow-xl transition hover:scale-105"
+                  className="px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-medium flex items-center gap-2 shadow-xl transition hover:scale-105 cursor-pointer"
                 >
                   <Pause className="w-5 h-5" />
                   Pause
@@ -414,7 +414,7 @@ export default function App() {
               ) : timerState === 'paused' ? (
                 <button
                   onClick={resumeTimer}
-                  className="px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-black font-semibold flex items-center gap-2 shadow-xl transition hover:scale-105"
+                  className="px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-black font-semibold flex items-center gap-2 shadow-xl transition hover:scale-105 cursor-pointer"
                 >
                   <Play className="w-5 h-5 fill-current" />
                   Resume
@@ -423,10 +423,10 @@ export default function App() {
 
               <button
                 onClick={resetTimer}
-                className="px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white font-medium flex items-center gap-2 shadow-xl transition hover:scale-105"
+                className="px-6 py-3.5 rounded-2xl bg-white text-black hover:bg-zinc-200 font-semibold flex items-center gap-2 shadow-xl transition hover:scale-105 cursor-pointer"
               >
                 <RotateCcw className="w-5 h-5" />
-                Reset / Setup
+                Back to Home / Setup
               </button>
             </div>
 
